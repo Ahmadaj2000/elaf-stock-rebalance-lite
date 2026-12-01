@@ -1,0 +1,11 @@
+id,name,model_id,group_id/id,operation,domain
+access_run_user,run user (read),elaf.rebalance.run,group_rebalance_user,r,
+access_run_user_own,Rebalance run: users create and modify own runs,elaf.rebalance.run,group_rebalance_user,cu,"[('user_id', '=', user.id)]"
+access_run_manager,run manager (all runs),elaf.rebalance.run,group_rebalance_manager,crud,
+access_stat_user,stat user,elaf.rebalance.stat,group_rebalance_user,r,
+access_line_user,line user,elaf.rebalance.line,group_rebalance_user,r,
+access_usage_user,usage user,elaf.rebalance.usage,group_rebalance_user,r,
+access_usage_log_user,usage log user,elaf.rebalance.usage.log,group_rebalance_user,r,
+rule_rebalance_run_company,Rebalance run: allowed companies,elaf.rebalance.run,,crud,"[('company_id', 'in', company_ids)]"
+rule_rebalance_stat_company,Rebalance coverage: allowed companies,elaf.rebalance.stat,,crud,"[('company_id', 'in', company_ids)]"
+rule_rebalance_line_company,Rebalance recommendation: allowed companies,elaf.rebalance.line,,crud,"[('company_id', 'in', company_ids)]"

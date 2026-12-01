@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_groups_privilege_rebalance" model="res.groups.privilege">
+        <field name="name">Stock Rebalancing</field>
+        <field name="category_id" ref="base.module_category_supply_chain"/>
+    </record>
+
+    <record id="group_rebalance_user" model="res.groups">
+        <field name="name">User</field>
+        <field name="sequence">10</field>
+        <field name="privilege_id" ref="res_groups_privilege_rebalance"/>
+        <field name="implied_ids" eval="[(4, ref('stock.group_stock_user'))]"/>
+        <field name="comment">Runs stock rebalancing analyses and reads recommendations.</field>
+    </record>
+
+    <record id="group_rebalance_manager" model="res.groups">
+        <field name="name">Manager</field>
+        <field name="sequence">20</field>
+        <field name="privilege_id" ref="res_groups_privilege_rebalance"/>
+        <field name="implied_ids" eval="[(4, ref('group_rebalance_user'))]"/>
+        <field name="user_ids" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+        <field name="comment">Manages all runs of the allowed companies.</field>
+    </record>
+
+    <!-- Access permissions and multi-company restrictions: security/ir.access.csv
+         (Odoo 20 merged ir.model.access and ir.rule into ir.access). -->
+</odoo>
