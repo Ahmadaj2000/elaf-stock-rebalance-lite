@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Odoo 14: no manifest 'assets' key; backend bundle extended by a template -->
+    <template id="assets_backend" inherit_id="web.assets_backend">
+        <xpath expr="." position="inside">
+            <link rel="stylesheet" type="text/scss" href="/elaf_stock_rebalance_lite/static/src/scss/rebalance.scss"/>
+            <script type="text/javascript" src="/elaf_stock_rebalance_lite/static/src/dashboard/dashboard.js"/>
+            <script type="text/javascript" src="/elaf_stock_rebalance_lite/static/src/dashboard/comparison.js"/>
+        </xpath>
+    </template>
+</odoo>
